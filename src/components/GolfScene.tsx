@@ -88,13 +88,14 @@ export const GolfScene: React.FC<GolfSceneProps> = ({
 
   return (
     <>
-      <color attach="background" args={['#bae6fd']} />
-      <fog attach="fog" args={['#bae6fd', 140, 340]} />
+      <color attach="background" args={['#fb923c']} />
+      <fog attach="fog" args={['#fdba74', 120, 320]} />
 
-      <ambientLight intensity={0.65} />
+      <ambientLight intensity={0.75} color="#ffedd5" />
       <directionalLight
-        position={[80, 120, 60]}
-        intensity={1.3}
+        position={[80, 95, 60]}
+        intensity={1.5}
+        color="#fed7aa"
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}

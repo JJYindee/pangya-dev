@@ -51,9 +51,9 @@ function createWaterTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-const Tree: React.FC<{ pos: [number, number, number]; pink?: boolean; scale?: number }> = ({
+const Tree: React.FC<{ pos: [number, number, number]; color?: string; scale?: number }> = ({
   pos,
-  pink = false,
+  color = '#3d9942',
   scale = 1,
 }) => (
   <group position={pos} scale={scale}>
@@ -63,11 +63,11 @@ const Tree: React.FC<{ pos: [number, number, number]; pink?: boolean; scale?: nu
     </mesh>
     <mesh position={[0, 5.5, 0]} castShadow>
       <dodecahedronGeometry args={[3.2, 1]} />
-      <meshStandardMaterial color={pink ? '#f9a8d4' : '#3d9942'} roughness={0.8} />
+      <meshStandardMaterial color={color} roughness={0.8} />
     </mesh>
     <mesh position={[1.4, 4.5, 0.8]} castShadow>
       <dodecahedronGeometry args={[2.1, 1]} />
-      <meshStandardMaterial color={pink ? '#fbcfe8' : '#4ade80'} roughness={0.8} />
+      <meshStandardMaterial color={color} roughness={0.8} />
     </mesh>
   </group>
 );
@@ -166,23 +166,23 @@ export const Course: React.FC = () => {
     return geo;
   }, []);
 
-  const trees: Array<{ pos: [number, number, number]; pink?: boolean; scale?: number }> = [
-    // Pink cherry blossoms matching reference
-    { pos: [-82, 0, 42], pink: true, scale: 1.3 },
-    { pos: [-10, 0, 95], pink: true, scale: 1.4 },
-    { pos: [88, 0, -25], pink: true, scale: 1.5 },
-    { pos: [92, 0, -48], pink: true, scale: 1.3 },
-    { pos: [-45, 0, -108], pink: true, scale: 1.2 },
-    // Green trees
-    { pos: [-65, 0, -95], scale: 1.2 },
-    { pos: [-98, 0, -5], scale: 1.3 },
-    { pos: [75, 0, -75], scale: 1.2 },
-    { pos: [82, 0, -60], scale: 1.0 },
-    { pos: [-60, 0, 88], scale: 1.2 },
-    { pos: [-40, 0, 92], scale: 1.1 },
-    { pos: [-20, 0, 90], scale: 1.0 },
-    { pos: [90, 0, 20], scale: 1.2 },
-    { pos: [88, 0, 45], scale: 1.1 },
+  const trees: Array<{ pos: [number, number, number]; color?: string; scale?: number }> = [
+    // Pink cherry blossoms & autumn trees matching Pangya sunset
+    { pos: [-82, 0, 42], color: '#f9a8d4', scale: 1.3 },
+    { pos: [-10, 0, 95], color: '#f9a8d4', scale: 1.4 },
+    { pos: [88, 0, -25], color: '#f9a8d4', scale: 1.5 },
+    { pos: [92, 0, -48], color: '#facc15', scale: 1.3 },
+    { pos: [-45, 0, -108], color: '#f87171', scale: 1.2 },
+    // Green & Autumn trees
+    { pos: [-65, 0, -95], color: '#facc15', scale: 1.2 },
+    { pos: [-98, 0, -5], color: '#3d9942', scale: 1.3 },
+    { pos: [75, 0, -75], color: '#f87171', scale: 1.2 },
+    { pos: [82, 0, -60], color: '#4ade80', scale: 1.0 },
+    { pos: [-60, 0, 88], color: '#facc15', scale: 1.2 },
+    { pos: [-40, 0, 92], color: '#3d9942', scale: 1.1 },
+    { pos: [-20, 0, 90], color: '#f87171', scale: 1.0 },
+    { pos: [90, 0, 20], color: '#3d9942', scale: 1.2 },
+    { pos: [88, 0, 45], color: '#facc15', scale: 1.1 },
   ];
 
   return (
@@ -261,7 +261,7 @@ export const Course: React.FC = () => {
         <Tree
           key={i}
           pos={[t.pos[0], getTerrainHeight(t.pos[0], t.pos[2]), t.pos[2]]}
-          pink={t.pink}
+          color={t.color}
           scale={t.scale}
         />
       ))}

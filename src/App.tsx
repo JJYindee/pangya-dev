@@ -44,6 +44,7 @@ export function App() {
   }));
   const [topDownView, setTopDownView] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
+  const [pang, setPang] = useState(0);
   const [banner, setBanner] = useState<string | null>(null);
 
   const lastSafePos = useRef(TEE_POS.clone());
@@ -131,6 +132,7 @@ export function App() {
 
       if (result.isPangya) {
         showBanner('PANGYA!!');
+        setPang((p) => p + 30);
       }
 
       const vel = computeLaunchVelocity(
@@ -234,28 +236,75 @@ export function App() {
         />
       </Canvas>
 
-      {/* Top-Left HUD: Hole Info */}
+      {/* Top-Left HUD: Classic Pangya Player Card */}
+      <div style={{ position: 'absolute', top: 14, left: 14, userSelect: 'none' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            marginBottom: 6,
+            textShadow: '0 2px 4px rgba(0,0,0,0.8)',
+          }}
+        >
+          <span
+            style={{
+              background: '#84cc16',
+              color: '#0f172a',
+              fontWeight: 900,
+              fontSize: 12,
+              padding: '2px 8px',
+              borderRadius: 999,
+              border: '2px solid #fff',
+            }}
+          >
+            Free Round
+          </span>
+          <span style={{ color: '#fff', fontWeight: 900, fontSize: 16 }}>
+            Hole 1 / Par 3
+          </span>
+        </div>
+
+        <div
+          style={{
+            background: 'rgba(255, 255, 255, 0.92)',
+            color: '#0f172a',
+            padding: '8px 12px',
+            borderRadius: 10,
+            border: '3px solid #334155',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.4)',
+            minWidth: 150,
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, fontWeight: 800 }}>
+            <span>Shot</span>
+            <span>{strokes}</span>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, fontWeight: 800 }}>
+            <span>ระยะธง</span>
+            <span style={{ color: '#ea580c' }}>{distToHoleYards}y</span>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, fontWeight: 700, color: '#475569' }}>
+            <span>พื้นผิว</span>
+            <span style={{ textTransform: 'uppercase' }}>{currentSurface}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Right-Side Pang Counter */}
       <div
         style={{
           position: 'absolute',
-          top: 16,
-          left: 16,
-          background: 'rgba(15, 23, 42, 0.8)',
-          color: '#fff',
-          padding: '12px 16px',
-          borderRadius: 12,
-          border: '1px solid rgba(255,255,255,0.2)',
+          top: '48%',
+          right: 18,
+          color: '#facc15',
+          fontSize: 20,
+          fontWeight: 900,
+          textShadow: '0 2px 6px rgba(0,0,0,0.9)',
+          userSelect: 'none',
         }}
       >
-        <div style={{ fontSize: 18, fontWeight: 800, color: '#facc15' }}>
-          HOLE 1 · PAR 3
-        </div>
-        <div style={{ fontSize: 14, marginTop: 4 }}>
-          ระยะถึงหลุม: <b>{distToHoleYards}y</b>
-        </div>
-        <div style={{ fontSize: 14 }}>
-          สโตรก: <b>{strokes}</b> · พื้นผิว: <b style={{ textTransform: 'uppercase' }}>{currentSurface}</b>
-        </div>
+        Pang : <span style={{ color: '#fff' }}>{pang}</span>
       </div>
 
       {/* Top-Right HUD: Wind & Controls */}
@@ -403,6 +452,53 @@ export function App() {
           {banner}
         </div>
       )}
+
+      {/* Bottom-Right Circular Wind Compass */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 18,
+          right: 18,
+          width: 72,
+          height: 72,
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, #334155 0%, #0f172a 100%)',
+          border: '4px solid #ffffff',
+          boxShadow: '0 4px 14px rgba(0,0,0,0.5)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          userSelect: 'none',
+        }}
+      >
+        <div
+          style={{
+            transform: `rotate(${wind.angleDeg}deg)`,
+            fontSize: 30,
+            fontWeight: 900,
+            color: '#38bdf8',
+            textShadow: '0 0 8px #38bdf8',
+          }}
+        >
+          ↑
+        </div>
+        <div
+          style={{
+            position: 'absolute',
+            bottom: -4,
+            right: -6,
+            background: '#0f172a',
+            color: '#fff',
+            border: '2px solid #fff',
+            borderRadius: 999,
+            padding: '1px 7px',
+            fontSize: 12,
+            fontWeight: 900,
+          }}
+        >
+          {wind.speed}m
+        </div>
+      </div>
 
       {/* Swing Gauge */}
       <SwingGauge

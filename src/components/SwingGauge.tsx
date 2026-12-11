@@ -126,119 +126,144 @@ export const SwingGauge: React.FC<SwingGaugeProps> = ({
 
   const zoneLeftPct = (IMPACT_CENTER - club.pangyaZoneWidth / 2) * 100;
   const zoneWidthPct = club.pangyaZoneWidth * 100;
+  const halfYards = Math.round(club.maxDistanceYards / 2);
 
   return (
     <div
       style={{
         position: 'absolute',
-        bottom: 24,
+        bottom: 18,
         left: '50%',
         transform: 'translateX(-50%)',
-        width: 460,
-        maxWidth: '92vw',
-        background: 'rgba(15, 23, 42, 0.85)',
-        borderRadius: 16,
-        padding: '12px 18px',
-        border: '2px solid rgba(255,255,255,0.2)',
-        color: '#fff',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 10,
         userSelect: 'none',
-        boxShadow: '0 10px 30px rgba(0,0,0,0.4)',
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 8 }}>
-        <span>
-          {phase === 'aiming' && 'กด Spacebar หรือปุ่มค้างไว้เพื่อชาร์จพลัง'}
-          {phase === 'swing_power' && 'ปล่อยมือเมื่อได้ความแรงที่ต้องการ!'}
-          {phase === 'swing_impact' && 'กดอีกครั้งให้ตรงแถบสีชมพู (PANGYA!)'}
-          {phase === 'flying' && 'ลูกกำลังลอย...'}
-          {phase === 'holed' && 'ลงหลุมแล้ว!'}
-        </span>
-        <span style={{ color: '#38bdf8', fontWeight: 700 }}>
-          {club.name} ({club.maxDistanceYards}y)
-        </span>
-      </div>
-
-      {/* Gauge Bar */}
-      <div
-        onPointerDown={startCharge}
-        onPointerUp={releaseCharge}
-        onPointerLeave={releaseCharge}
-        style={{
-          position: 'relative',
-          height: 26,
-          background: 'linear-gradient(90deg, #ef4444 0%, #3b82f6 20%, #22c55e 60%, #eab308 100%)',
-          borderRadius: 13,
-          overflow: 'hidden',
-          cursor: 'pointer',
-          border: '2px solid #e2e8f0',
-        }}
-      >
-        {/* Pangya Sweet Spot */}
+      {/* Left Circular Golf Ball & Club Badge */}
+      <div style={{ position: 'relative', width: 68, height: 68, flexShrink: 0 }}>
+        <div
+          style={{
+            width: 68,
+            height: 68,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle at 35% 35%, #ffffff 0%, #cbd5e1 75%, #94a3b8 100%)',
+            border: '3px solid #38bdf8',
+            boxShadow: '0 4px 14px rgba(0,0,0,0.45)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#ef4444', opacity: 0.7 }} />
+        </div>
         <div
           style={{
             position: 'absolute',
-            left: `${zoneLeftPct}%`,
-            width: `${zoneWidthPct}%`,
-            top: 0,
-            bottom: 0,
-            background: '#ec4899',
-            boxShadow: '0 0 10px #ec4899',
+            top: -6,
+            left: -8,
+            background: '#0f172a',
+            color: '#fff',
+            border: '2px solid #fff',
+            borderRadius: 999,
+            padding: '2px 8px',
+            fontSize: 12,
+            fontWeight: 900,
           }}
-        />
-
-        {/* Power Marker */}
-        {powerMarker !== null && (
-          <div
-            style={{
-              position: 'absolute',
-              left: `${powerMarker * 100}%`,
-              top: 0,
-              bottom: 0,
-              width: 4,
-              background: '#facc15',
-              transform: 'translateX(-50%)',
-            }}
-          />
-        )}
-
-        {/* Moving Cursor */}
-        <div
-          style={{
-            position: 'absolute',
-            left: `${cursor * 100}%`,
-            top: -2,
-            bottom: -2,
-            width: 6,
-            background: '#ffffff',
-            borderRadius: 3,
-            transform: 'translateX(-50%)',
-            boxShadow: '0 0 8px #fff',
-          }}
-        />
+        >
+          {club.id}
+        </div>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'center', marginTop: 10 }}>
-        <button
+      {/* Pangya Power Bar */}
+      <div style={{ width: 440, maxWidth: '72vw' }}>
+        <div
           onPointerDown={startCharge}
           onPointerUp={releaseCharge}
           onPointerLeave={releaseCharge}
-          disabled={phase === 'flying' || phase === 'holed'}
           style={{
-            padding: '6px 24px',
-            borderRadius: 999,
-            border: 'none',
-            background: phase === 'flying' || phase === 'holed' ? '#475569' : '#ec4899',
-            color: '#fff',
-            fontWeight: 700,
-            cursor: phase === 'flying' || phase === 'holed' ? 'not-allowed' : 'pointer',
+            position: 'relative',
+            height: 24,
+            background: 'linear-gradient(180deg, #e0f2fe 0%, #38bdf8 100%)',
+            borderRadius: 6,
+            overflow: 'hidden',
+            cursor: 'pointer',
+            border: '3px solid #ffffff',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.45)',
           }}
         >
-          {phase === 'aiming'
-            ? 'กดค้างเพื่อชาร์จ (Space)'
-            : phase === 'swing_power'
-            ? 'ปล่อยเพื่อตี!'
-            : 'IMPACT!'}
-        </button>
+          {/* Tick marks */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              backgroundImage:
+                'repeating-linear-gradient(90deg, transparent, transparent 22px, rgba(15,23,42,0.25) 22px, rgba(15,23,42,0.25) 24px)',
+              pointerEvents: 'none',
+            }}
+          />
+
+          {/* Pangya Pink Sweet Spot */}
+          <div
+            style={{
+              position: 'absolute',
+              left: `${zoneLeftPct}%`,
+              width: `${zoneWidthPct}%`,
+              top: 0,
+              bottom: 0,
+              background: '#ec4899',
+              boxShadow: '0 0 10px #ec4899',
+            }}
+          />
+
+          {/* Power Marker */}
+          {powerMarker !== null && (
+            <div
+              style={{
+                position: 'absolute',
+                left: `${powerMarker * 100}%`,
+                top: 0,
+                bottom: 0,
+                width: 4,
+                background: '#facc15',
+                transform: 'translateX(-50%)',
+              }}
+            />
+          )}
+
+          {/* Moving Cursor */}
+          <div
+            style={{
+              position: 'absolute',
+              left: `${cursor * 100}%`,
+              top: 0,
+              bottom: 0,
+              width: 6,
+              background: '#0f172a',
+              border: '1px solid #fff',
+              transform: 'translateX(-50%)',
+            }}
+          />
+        </div>
+
+        {/* Yardage labels */}
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            color: '#fff',
+            fontSize: 12,
+            fontWeight: 800,
+            textShadow: '0 1px 4px #000',
+            marginTop: 3,
+            paddingLeft: '14%',
+          }}
+        >
+          <span>{phase === 'aiming' ? 'กด Space ค้างเพื่อตี' : phase === 'swing_power' ? 'ปล่อยเพื่อตี!' : 'กดให้ตรงสีชมพู!'}</span>
+          <span>{halfYards}y</span>
+          <span>{club.maxDistanceYards}y</span>
+        </div>
       </div>
     </div>
   );
