@@ -2,7 +2,6 @@ import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import {
   BRIDGE_CENTER,
-  BUNKERS,
   GREEN_CENTER,
   HOLE_POS,
   HOLE_RADIUS,
